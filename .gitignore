@@ -1,0 +1,5 @@
+.claude/
+.DS_Store
+
+# Workshop proposal (private: budget, contacts, draft notes)
+*.tex

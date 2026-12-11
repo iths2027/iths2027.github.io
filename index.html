@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITHS 2027 · Information Theory for Hardware and System Security · ISIT 2027 Workshop</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="ITHS 2027: Information Theory for Hardware and System Security. Half-day workshop at IEEE ISIT 2027, Sorrento, Italy, June 27, 2027.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="banner">
+  <img class="trace" src="assets/trace.svg" alt="" aria-hidden="true">
+  <div class="banner-inner">
+    <p class="kicker">A workshop at IEEE ISIT 2027</p>
+    <h1>ITHS 2027</h1>
+    <p class="subtitle">Information Theory for Hardware and System Security</p>
+    <p class="when"><time datetime="2027-06-27">Sun 27 June 2027</time><span class="sep">/</span>Sorrento, Italy</p>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#about">About</a>
+  <a href="#cfp">Call for Papers</a>
+  <a href="#dates">Important Dates</a>
+  <a href="#organizers">Organizers</a>
+  <a href="#pc">Program Committee</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Information-theoretic security guarantees are only as strong as the hardware that implements them.
+      Keys are derived from noisy physical sources, stored in on-chip memories, and processed by cryptographic
+      engines, trusted execution environments, and AI accelerators, all of which leak information through power,
+      timing, electromagnetic emanations, and induced faults.
+    </p>
+    <p>
+      ITHS brings together information theorists, hardware designers, cryptographic engineers, and formal methods
+      researchers to study the security of information along its whole life cycle: in transit,
+      at rest, and in use. While the Symposium traditionally studies secrecy over abstract channels,
+      ITHS focuses on the physical and computational channels that adversaries exploit in practice, where
+      information theory is the natural language for quantifying leakage.
+    </p>
+  </section>
+
+  <section id="cfp">
+    <h2>Call for Papers</h2>
+    <p>
+      We invite contributions at the intersection of information theory and hardware and system security,
+      from both theory and practice. Topics of interest include, but are not limited to:
+    </p>
+
+    <h3>Data in transit and at rest</h3>
+    <ul>
+      <li>Implementation security of classical and post-quantum cryptography</li>
+      <li>Physical unclonable functions (PUFs), fuzzy extractors, and helper-data leakage</li>
+      <li>Entropy sources and random number generator assessment</li>
+      <li>Secure key storage and management in embedded devices</li>
+    </ul>
+
+    <h3>Data in use</h3>
+    <ul>
+      <li>Information-theoretic metrics for side-channel and fault leakage</li>
+      <li>Masking and leakage-resilient computation</li>
+      <li>Trusted execution environments and secure-by-design architectures</li>
+      <li>Microarchitectural and covert channels</li>
+      <li>Constant-time programming and secure compilation</li>
+      <li>Formal and machine-checked verification of leakage bounds</li>
+    </ul>
+
+    <h3>Secure on-device AI</h3>
+    <ul>
+      <li>Extraction of neural network models through side channels</li>
+      <li>Fault attacks on AI accelerators</li>
+      <li>Private and coded computation on untrusted edge hardware</li>
+      <li>Information-theoretic privacy of on-device inference</li>
+    </ul>
+
+    <h3>Submission</h3>
+    <p>Two types of submissions are solicited:</p>
+    <ul>
+      <li>
+        <strong>Regular papers</strong> in the IEEE ISIT format, up to <strong>5 pages</strong> plus one optional
+        page containing only references. Accepted regular papers may opt in for publication in <strong>IEEE Xplore</strong>.
+      </li>
+      <li>
+        <strong>Extended abstracts</strong> of up to <strong>2 pages</strong> (non-archival), presented as posters.
+        This track welcomes results that have appeared or will appear at other venues.
+      </li>
+    </ul>
+    <p>
+      Each submission will receive at least two reviews from a program committee that pairs information
+      theorists with hardware security and formal methods experts. At least one author of each accepted
+      contribution must register for the workshop and present the work in person.
+    </p>
+    <p>
+      Submissions are handled through the ISIT 2027 submission system:
+      <a href="#" class="tba-link">submission link (TBA)</a>.
+    </p>
+  </section>
+
+  <section id="dates">
+    <h2>Important Dates</h2>
+    <table class="dates">
+      <tr><td>Paper submission deadline</td><td><span class="tba">TBA</span></td></tr>
+      <tr><td>Notification of acceptance</td><td><span class="tba">TBA</span></td></tr>
+      <tr><td>Camera-ready deadline</td><td><span class="tba">TBA</span></td></tr>
+      <tr class="highlight"><td>Workshop</td><td><time datetime="2027-06-27">Sun 27 June 2027</time></td></tr>
+    </table>
+    <p class="note">All deadlines are Anywhere on Earth (AoE) and aligned with the ISIT 2027 workshop schedule</p>
+  </section>
+
+  <section id="organizers">
+    <h2>Organizers</h2>
+    <ul class="people">
+      <li><span class="name">Salvatore Bramante</span><span class="aff">IMT School for Advanced Studies Lucca, Italy</span></li>
+      <li><span class="name">Matteo Busi</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
+      <li><span class="name">Alessandro Cilardo</span><span class="aff">University of Naples Federico II, Italy</span></li>
+      <li><span class="name">Riccardo Focardi</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
+      <li><span class="name">Flaminia Luccio</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
+      <li><span class="name">Daniele Passaretti</span><span class="aff">Otto von Guericke University Magdeburg, Germany</span></li>
+      <li><span class="name">Francesco Vitale</span><span class="aff">University of Naples Federico II, Italy</span></li>
+    </ul>
+  </section>
+
+  <section id="pc">
+    <h2>Program Committee</h2>
+    <p class="note">To be announced</p>
+    <!--
+    <ul class="people">
+      <li><span class="name">Name Surname</span><span class="aff">Affiliation, Country</span></li>
+    </ul>
+    -->
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      For any question, please contact the corresponding organizer,
+      Salvatore Bramante: <a href="mailto:salvatore.bramante@imtlucca.it">salvatore.bramante@imtlucca.it</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  ITHS 2027 · co-located with the
+  IEEE International Symposium on Information Theory (ISIT 2027)
+  <!-- TODO: link to the official ISIT 2027 website once known -->
+
+</footer>
+
+</body>
+</html>
