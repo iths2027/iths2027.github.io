@@ -1,162 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ITHS 2027 · Information Theory for Hardware and System Security · ISIT 2027 Workshop</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="ITHS 2027: Information Theory for Hardware and System Security. Half-day workshop at IEEE ISIT 2027, Sorrento, Italy, June 27, 2027.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITHS 2027 — Information Theory for Hardware and System Security</title>
+<meta name="description" content="ITHS 2027, 1st workshop on Information Theory for Hardware and System Security. Sunday, June 27, 2027, 14:00–18:00, Sorrento, Italy, co-located with ISIT 2027.">
+<style>
+:root{
+  --col:680px;
+  color-scheme:light;
+  --bg:#ffffff; --ink:#14191e; --ink2:#4f5b66; --grat:#dfe5ea; --rule:#e6eaee; --tick:#b9c3cb;
+  --y:#8a6d00; --c:#0b6f8c; --mg:#b0246f;
+  --trace:#5b6873; --ghost:#c3ccd3; --hover:#eef1f4;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --cond:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+}
+/* dark: the scope's own screen. Follows the system unless the reader picked a theme (stored as iths-theme). */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e1216; --ink:#d5dbe0; --ink2:#9aa6b0; --grat:#243038; --rule:#1e272e; --tick:#3a4852;
+    --y:#f2d21b; --c:#3cc8e6; --mg:#e24fa8;
+    --trace:#8a96a0; --ghost:#3a4852; --hover:#1e272e;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1216; --ink:#d5dbe0; --ink2:#9aa6b0; --grat:#243038; --rule:#1e272e; --tick:#3a4852;
+  --y:#f2d21b; --c:#3cc8e6; --mg:#e24fa8;
+  --trace:#8a96a0; --ghost:#3a4852; --hover:#1e272e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:var(--cond);font-stretch:condensed;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:1.75rem;margin-bottom:1rem}
+h3{font-size:1.25rem;line-height:1.2}
+p{margin:0 0 1rem}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* one fixed-width column: nav, header, sections, footer and live strip share it */
+.col{width:var(--col);max-width:calc(100% - 2.5rem);margin:0 auto}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:60;background:var(--ink);color:var(--bg);padding:.5rem .9rem;font-weight:700;text-decoration:none}
+.skip-link:focus{top:.75rem}
+section[id]{scroll-margin-top:4.5rem}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--grat)}
+.topbar nav{display:flex;align-items:center;gap:1rem}
+.topbar ul{list-style:none;margin:0;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.theme{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:2rem;padding:0 .1rem;background:none;border:0;font:.82rem var(--mono);color:var(--ink2);cursor:pointer}
+.theme::before{content:"";width:.7rem;height:.7rem;border:1px solid currentColor;background:transparent}
+.theme[data-next="dark"]::before{background:currentColor}
+.theme:hover{color:var(--ink)}
+.topbar a{font-family:var(--mono);font-size:.82rem;color:var(--ink2);text-decoration:none}
+.topbar a:hover{color:var(--ink);text-decoration:underline}
+
+/* header: a scope screenshot in ink-saver mode, small */
+.hero{margin-top:1.5rem;padding:1.1rem 1rem .25rem;border:1px solid var(--tick);position:relative;
+  background-image:linear-gradient(to right,var(--grat) 1px,transparent 1px),linear-gradient(to bottom,var(--grat) 1px,transparent 1px);
+  background-size:10% 25%}
+.hero h1{font-size:2.6rem;line-height:1;letter-spacing:-.005em;text-transform:uppercase}
+.hero h1 span+span{margin-left:.35em}
+.fullname{margin:.35rem 0 0;font-size:1.1rem;line-height:1.3}
+.trace{display:block;width:100%;height:4.5rem;margin:.6rem 0 .2rem}
+.trace .sig{stroke:var(--ink)}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);margin:.75rem 0 0;border-top:1px solid var(--ink)}
+.bar>div{padding:.55rem .75rem .5rem 0}
+.bar>div:last-child{grid-column:span 2}
+.bar dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.bar dd{margin:.15rem 0 0;font-family:var(--mono);font-size:.88rem;line-height:1.4}
+
+/* sections */
+section.sec{padding:2.5rem 0;border-top:1px solid var(--rule)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.log time{font-family:var(--mono);color:var(--ink2)}
+.cols{display:grid;gap:1.75rem;margin-top:1.25rem}
+.pillar{border-top:3px solid var(--pc);padding-top:.8rem}
+.tag{display:block;font-family:var(--mono);font-weight:700;font-size:.82rem;letter-spacing:.12em;color:var(--pc);margin-bottom:.3rem}
+.pillar:nth-child(2){border-top-style:dashed}
+.pillar:nth-child(3){border-top-style:dotted}
+.pillar ul{margin:.6rem 0 0;padding-left:1.1rem}
+.pillar li{margin-bottom:.4rem}
+.thread{margin:2rem 0 0;padding-top:.9rem;border-top:1px solid var(--ink)}
+.trigger{font-family:var(--mono);font-weight:700;letter-spacing:.14em;margin-right:.6rem}
+.dates{display:grid;grid-template-columns:minmax(9rem,max-content) 1fr;gap:.5rem 1.5rem;margin:0;font-family:var(--mono);font-size:.95rem}
+.dates dt{color:var(--ink2)}
+.dates dd{margin:0}
+.orgs{list-style:none;margin:0;padding:0}
+.orgs li{padding:.45rem 0;border-bottom:1px solid var(--rule)}
+.orgs .muted{color:var(--ink2)}
+
+footer{padding:2rem 0 2.5rem;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.85rem;color:var(--ink2)}
+
+/* live strip: the page measures its reader (timing only; nothing stored or sent) */
+body{padding-bottom:80px}
+.live{position:fixed;bottom:0;left:50%;transform:translateX(-50%);height:80px;z-index:50;overflow:hidden;background:var(--bg);border:1px solid var(--tick);border-bottom:0}
+.live canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.live-label{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;flex-direction:column;justify-content:center;width:18.5rem;max-width:calc(100% - 8rem);padding:0 .8rem;background:var(--bg);border-right:1px solid var(--grat);font-family:var(--mono);font-size:11.5px;line-height:1.45;color:var(--ink)}
+.live-label p{margin:0}
+.live-label b{letter-spacing:.08em}
+.k1{color:var(--y)} .k2{color:var(--c)} .k3{color:var(--mg)}
+.live .short{display:none}
+.live-ctl{position:absolute;right:.6rem;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+.live-ctl button,.lab-form button{min-width:6.5rem;min-height:1.9rem;padding:.25rem .7rem;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:700 12px/1 var(--mono);cursor:pointer}
+.live-ctl button:hover,.lab-form button:hover{background:var(--hover)}
+.live-ctl button[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+
+/* lab: a timing attack on a 4-digit PIN check, opened from the strip */
+.lab{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;z-index:49;width:var(--col);max-width:calc(100% - 2.5rem);max-height:calc(100vh - 7rem);overflow:auto;background:var(--bg);border:1px solid var(--tick);border-top:2px solid var(--ink);border-bottom:0;padding:.9rem 1rem .9rem}
+.lab[hidden]{display:none}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.lab h2{font-size:1.3rem;margin:0}
+.lab-x{background:none;border:0;padding:0;min-width:2.25rem;min-height:2.25rem;font:700 1.3rem/1 var(--mono);color:var(--ink);cursor:pointer}
+.lab-intro{font-size:.92rem;line-height:1.5;margin:.3rem 0 .8rem}
+.lab-form{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;font-family:var(--mono);font-size:.85rem}
+.lab-form #pin{width:6.2rem;padding:.3rem .5rem;border:1px solid var(--ink);font:700 1.1rem/1.2 var(--mono);letter-spacing:.3em;color:var(--ink);background:var(--bg)}
+.lab-form .ct{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.lab-form .ct input{width:1.05rem;height:1.05rem;accent-color:var(--c)}
+.lab-form #lab-new{margin-left:auto;min-width:0}
+#lab-trace{display:block;width:100%;height:120px;margin:.8rem 0 .6rem;border:1px solid var(--grat)}
+.lab-read{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem .8rem;margin:0;font-family:var(--mono)}
+.lab-read dt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.lab-read dd{margin:.1rem 0 0;font-size:.85rem}
+.bits{height:6px;background:var(--rule);margin:.75rem 0 .55rem}
+.bits span{display:block;height:100%;width:0;background:var(--mg);transition:width .35s}
+.lab-msg{margin:0;font-size:.9rem;min-height:1.45em}
+.live [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:640px){
+  .col{max-width:calc(100% - 2rem)}
+  .hero h1{font-size:2.1rem}
+  .bar{grid-template-columns:1fr 1fr}
+  .log li{grid-template-columns:5rem 1fr}
+  .dates{grid-template-columns:1fr;gap:.1rem}
+  .dates dd{margin-bottom:.6rem}
+  body{padding-bottom:56px}
+  .live{height:56px;max-width:100%;border-left:0;border-right:0}
+  .live-label{width:auto;padding:0 .75rem}
+  .live-label .long,.live-sub{display:none}
+  .live .short{display:inline}
+  .live-ctl{gap:.2rem}
+  .live-ctl button{min-width:5.2rem;min-height:24px;padding:0 .5rem}
+  .lab{bottom:56px;max-width:100%;border-left:0;border-right:0;max-height:calc(100vh - 4.5rem)}
+  .lab-read{grid-template-columns:1fr 1fr}
+  .lab-form #lab-new{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.live-toggle{display:none}.bits span{transition:none}}
+</style>
+<noscript><style>.live-ctl,.theme{display:none}</style></noscript>
+<script>
+/* Before first paint: apply a stored theme choice, if any, so the page never flashes the other one. */
+try { var t = localStorage.getItem("iths-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="banner">
-  <img class="trace" src="assets/trace.svg" alt="" aria-hidden="true">
-  <div class="banner-inner">
-    <p class="kicker">A workshop at IEEE ISIT 2027</p>
-    <h1>ITHS 2027</h1>
-    <p class="subtitle">Information Theory for Hardware and System Security</p>
-    <p class="when"><time datetime="2027-06-27">Sun 27 June 2027</time><span class="sep">/</span>Sorrento, Italy</p>
-  </div>
+<header class="topbar">
+  <nav class="col" aria-label="Page sections">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#cfp">CFP</a></li>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#venue">Venue</a></li>
+    </ul>
+    <button type="button" class="theme" id="theme" data-next="dark" aria-label="Switch to dark theme">Dark</button>
+  </nav>
 </header>
 
-<nav class="nav">
-  <a href="#about">About</a>
-  <a href="#cfp">Call for Papers</a>
-  <a href="#dates">Important Dates</a>
-  <a href="#organizers">Organizers</a>
-  <a href="#pc">Program Committee</a>
-  <a href="#contact">Contact</a>
-</nav>
+<main id="main" class="col">
 
-<main>
+<section class="hero" id="top" aria-labelledby="title">
+  <h1 id="title"><span>ITHS</span><span>2027</span></h1>
+  <p class="fullname">Information Theory for Hardware and System Security</p>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-      Information-theoretic security guarantees are only as strong as the hardware that implements them.
-      Keys are derived from noisy physical sources, stored in on-chip memories, and processed by cryptographic
-      engines, trusted execution environments, and AI accelerators, all of which leak information through power,
-      timing, electromagnetic emanations, and induced faults.
-    </p>
-    <p>
-      ITHS brings together information theorists, hardware designers, cryptographic engineers, and formal methods
-      researchers to study the security of information along its whole life cycle: in transit,
-      at rest, and in use. While the Symposium traditionally studies secrecy over abstract channels,
-      ITHS focuses on the physical and computational channels that adversaries exploit in practice, where
-      information theory is the natural language for quantifying leakage.
-    </p>
-  </section>
+  <svg class="trace" viewBox="0 0 1200 160" preserveAspectRatio="none" role="img" aria-label="Illustrative power trace: a low-noise baseline with clustered spikes, the kind of signal measured on real hardware">
+    <polyline class="sig" pathLength="1" fill="none" stroke="#14191e" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="0.0,112.3 3.0,113.4 6.0,112.2 9.0,109.9 12.0,110.6 15.0,108.8 18.0,113.2 21.1,110.4 24.1,113.3 27.1,111.7 30.1,110.7 33.1,110.1 36.1,112.2 39.1,111.7 42.1,112.1 45.1,110.8 48.1,111.1 51.1,110.5 54.1,108.1 57.1,111.7 60.2,111.4 63.2,110.7 66.2,114.2 69.2,110.0 72.2,114.0 75.2,108.6 78.2,113.5 81.2,111.3 84.2,109.1 87.2,113.8 90.2,111.8 93.2,112.6 96.2,119.8 99.2,93.4 102.3,128.6 105.3,130.3 108.3,136.6 111.3,75.5 114.3,139.3 117.3,135.6 120.3,61.4 123.3,75.8 126.3,124.8 129.3,94.0 132.3,98.6 135.3,110.3 138.3,112.3 141.4,111.9 144.4,110.2 147.4,110.4 150.4,111.5 153.4,112.4 156.4,112.1 159.4,112.8 162.4,110.5 165.4,111.3 168.4,111.1 171.4,110.3 174.4,111.3 177.4,111.4 180.5,112.5 183.5,115.0 186.5,112.2 189.5,113.5 192.5,110.8 195.5,113.1 198.5,114.3 201.5,112.6 204.5,114.9 207.5,114.0 210.5,114.3 213.5,113.8 216.5,112.8 219.5,110.6 222.6,111.6 225.6,110.4 228.6,114.1 231.6,113.9 234.6,113.4 237.6,113.1 240.6,113.5 243.6,112.5 246.6,112.4 249.6,115.3 252.6,111.1 255.6,110.6 258.6,110.2 261.7,111.5 264.7,115.4 267.7,113.7 270.7,113.5 273.7,99.5 276.7,89.3 279.7,90.7 282.7,84.7 285.7,135.8 288.7,61.3 291.7,142.2 294.7,142.2 297.7,73.0 300.8,85.9 303.8,94.6 306.8,90.6 309.8,98.4 312.8,112.5 315.8,112.6 318.8,113.2 321.8,110.0 324.8,113.5 327.8,111.9 330.8,112.6 333.8,114.0 336.8,113.2 339.8,112.6 342.9,115.6 345.9,111.3 348.9,114.0 351.9,109.4 354.9,110.8 357.9,116.6 360.9,112.1 363.9,109.3 366.9,112.1 369.9,112.6 372.9,110.2 375.9,110.1 378.9,109.6 382.0,110.9 385.0,111.0 388.0,109.0 391.0,110.5 394.0,109.5 397.0,112.9 400.0,108.9 403.0,111.7 406.0,110.4 409.0,112.7 412.0,113.2 415.0,110.4 418.0,111.5 421.1,113.2 424.1,111.8 427.1,112.4 430.1,107.5 433.1,98.5 436.1,89.6 439.1,126.4 442.1,125.5 445.1,130.3 448.1,137.2 451.1,67.8 454.1,137.6 457.1,139.6 460.2,131.5 463.2,87.2 466.2,96.4 469.2,101.1 472.2,109.9 475.2,111.1 478.2,114.8 481.2,110.4 484.2,108.1 487.2,109.0 490.2,108.1 493.2,109.0 496.2,110.6 499.2,112.6 502.3,111.7 505.3,111.3 508.3,112.1 511.3,110.3 514.3,109.1 517.3,112.7 520.3,111.8 523.3,109.0 526.3,110.7 529.3,110.2 532.3,113.1 535.3,115.4 538.3,112.7 541.4,112.7 544.4,110.4 547.4,112.3 550.4,111.8 553.4,113.9 556.4,115.8 559.4,112.2 562.4,110.8 565.4,111.3 568.4,111.3 571.4,112.9 574.4,114.1 577.4,109.9 580.5,112.7 583.5,112.6 586.5,99.4 589.5,95.3 592.5,129.5 595.5,85.1 598.5,75.7 601.5,74.5 604.5,142.1 607.5,140.2 610.5,67.5 613.5,84.7 616.5,83.9 619.5,90.7 622.6,101.2 625.6,115.0 628.6,111.4 631.6,112.3 634.6,111.7 637.6,113.1 640.6,113.9 643.6,113.0 646.6,113.3 649.6,111.7 652.6,117.6 655.6,111.7 658.6,115.3 661.7,112.4 664.7,112.2 667.7,115.0 670.7,111.2 673.7,114.0 676.7,111.2 679.7,114.2 682.7,110.3 685.7,112.2 688.7,115.5 691.7,112.0 694.7,112.2 697.7,111.7 700.8,113.5 703.8,115.1 706.8,114.1 709.8,113.7 712.8,108.4 715.8,112.9 718.8,110.6 721.8,110.8 724.8,112.3 727.8,108.0 730.8,115.2 733.8,112.0 736.8,108.1 739.8,112.7 742.9,111.9 745.9,96.8 748.9,124.9 751.9,81.5 754.9,84.6 757.9,66.3 760.9,70.5 763.9,51.0 766.9,133.8 769.9,78.4 772.9,130.6 775.9,88.5 778.9,90.8 782.0,97.3 785.0,111.0 788.0,110.2 791.0,110.8 794.0,112.8 797.0,110.2 800.0,108.4 803.0,112.6 806.0,111.1 809.0,108.5 812.0,109.4 815.0,110.2 818.0,111.2 821.1,112.0 824.1,110.1 827.1,110.6 830.1,112.0 833.1,113.7 836.1,109.4 839.1,107.8 842.1,110.2 845.1,112.2 848.1,110.6 851.1,110.0 854.1,111.0 857.1,108.7 860.2,107.9 863.2,109.7 866.2,110.2 869.2,109.5 872.2,110.1 875.2,110.4 878.2,112.4 881.2,110.2 884.2,119.2 887.2,93.7 890.2,130.3 893.2,133.2 896.2,135.4 899.2,140.8 902.3,70.3 905.3,137.6 908.3,77.7 911.3,88.2 914.3,95.4 917.3,126.0 920.3,122.5 923.3,114.2 926.3,114.4 929.3,110.0 932.3,113.6 935.3,115.0 938.3,113.5 941.4,113.8 944.4,114.6 947.4,113.0 950.4,113.9 953.4,114.1 956.4,110.8 959.4,111.7 962.4,114.6 965.4,113.4 968.4,110.9 971.4,112.3 974.4,115.6 977.4,113.3 980.5,111.7 983.5,114.5 986.5,114.2 989.5,113.3 992.5,111.7 995.5,112.6 998.5,110.4 1001.5,110.3 1004.5,111.1 1007.5,115.4 1010.5,114.8 1013.5,110.6 1016.5,113.2 1019.5,117.6 1022.6,112.9 1025.6,117.0 1028.6,114.6 1031.6,113.8 1034.6,113.0 1037.6,115.4 1040.6,120.1 1043.6,122.3 1046.6,130.8 1049.6,84.8 1052.6,71.8 1055.6,65.6 1058.6,72.6 1061.7,66.9 1064.7,139.0 1067.7,81.1 1070.7,87.1 1073.7,124.3 1076.7,121.1 1079.7,112.4 1082.7,111.9 1085.7,109.5 1088.7,110.3 1091.7,112.2 1094.7,109.4 1097.7,110.7 1100.8,111.2 1103.8,110.4 1106.8,110.1 1109.8,111.9 1112.8,111.3 1115.8,107.1 1118.8,110.9 1121.8,108.9 1124.8,112.7 1127.8,109.6 1130.8,112.0 1133.8,110.9 1136.8,111.2 1139.8,108.7 1142.9,110.4 1145.9,109.4 1148.9,109.7 1151.9,112.2 1154.9,112.5 1157.9,109.8 1160.9,111.2 1163.9,111.3 1166.9,110.1 1169.9,113.0 1172.9,108.0 1175.9,111.7 1178.9,110.2 1182.0,113.1 1185.0,110.4 1188.0,112.4 1191.0,109.8 1194.0,110.5 1197.0,115.4 1200.0,111.8"/>
+  </svg>
 
-  <section id="cfp">
-    <h2>Call for Papers</h2>
-    <p>
-      We invite contributions at the intersection of information theory and hardware and system security,
-      from both theory and practice. Topics of interest include, but are not limited to:
-    </p>
+  <dl class="bar">
+    <div><dt>Edition</dt><dd>1st workshop</dd></div>
+    <div><dt>Date</dt><dd><time datetime="2027-06-27">Sun 27 Jun 2027</time></dd></div>
+    <div><dt>Time</dt><dd>14:00–18:00 (half day)</dd></div>
+    <div><dt>Place</dt><dd>Sorrento, Italy</dd></div>
+    <div><dt>At</dt><dd>Co-located with <a href="https://www.itsoc.org/conferences/isit">ISIT 2027</a></dd></div>
+  </dl>
+</section>
 
-    <h3>Data in transit and at rest</h3>
+<section class="sec" id="news" aria-labelledby="h-news">
+  <h2 id="h-news">News</h2>
+  <ol class="log">
+    <li><time>01/2027</time><span>Call for papers opens (planned).</span></li>
+    <li><time>12/2026</time><span>Website online.</span></li>
+  </ol>
+</section>
+
+<section class="sec" id="overview" aria-labelledby="h-overview">
+  <h2 id="h-overview">Overview</h2>
+  <div class="measure">
+    <p>Information-theoretic security guarantees are only as strong as the hardware that runs them. Keys come from noisy physical sources, sit in on-chip memories and pass through cryptographic engines, trusted execution environments and AI accelerators. Each of these leaks through power, timing, electromagnetic emanations and induced faults.</p>
+    <p>ITHS brings information theorists, hardware designers, cryptographic engineers and formal methods researchers into one room to study information along its whole life cycle: in transit, at rest and in use. ISIT has long studied secrecy over abstract channels. ITHS looks at the physical and computational channels that adversaries exploit in practice, where information theory is the natural language for quantifying leakage.</p>
+  </div>
+</section>
+
+<section class="sec" id="topics" aria-labelledby="h-topics">
+  <h2 id="h-topics">Topics</h2>
+  <p>Three pillars, one thread.</p>
+  <div class="cols">
+    <article class="pillar" style="--pc:var(--y)">
+      <h3><span class="tag">CH1</span>Data in transit and at rest</h3>
+      <ul>
+        <li>Implementation security of classical and post-quantum cryptography</li>
+        <li>PUFs, fuzzy extractors and helper-data leakage</li>
+        <li>Entropy sources and random number generator assessment</li>
+        <li>Secure key storage and management in embedded devices</li>
+      </ul>
+    </article>
+    <article class="pillar" style="--pc:var(--c)">
+      <h3><span class="tag">CH2</span>Data in use</h3>
+      <ul>
+        <li>Information-theoretic metrics for side-channel and fault leakage</li>
+        <li>Masking and leakage-resilient computation</li>
+        <li>Trusted execution environments and secure-by-design architectures</li>
+        <li>Microarchitectural and covert channels</li>
+        <li>Constant-time programming and secure compilation</li>
+        <li>Formal and machine-checked verification of leakage bounds</li>
+      </ul>
+    </article>
+    <article class="pillar" style="--pc:var(--mg)">
+      <h3><span class="tag">CH3</span>Secure on-device AI</h3>
+      <ul>
+        <li>Extraction of neural network models through side channels</li>
+        <li>Fault attacks on AI accelerators</li>
+        <li>Private and coded computation on untrusted edge hardware</li>
+        <li>Information-theoretic privacy of on-device inference</li>
+      </ul>
+    </article>
+  </div>
+  <p class="thread"><span class="trigger">TRIGGER</span>Unifying thread: the measurement of leakage. Which quantity (Shannon mutual information, min-entropy, g-leakage, maximal leakage) is operationally meaningful for a given adversary, how it is estimated from measured traces, how it is bounded by proofs, and how those bounds are checked by verification tools and used in certification.</p>
+</section>
+
+<section class="sec" id="cfp" aria-labelledby="h-cfp">
+  <h2 id="h-cfp">Call for papers</h2>
+  <div class="measure">
+    <p>The call will be issued in January 2027. Two submission types:</p>
     <ul>
-      <li>Implementation security of classical and post-quantum cryptography</li>
-      <li>Physical unclonable functions (PUFs), fuzzy extractors, and helper-data leakage</li>
-      <li>Entropy sources and random number generator assessment</li>
-      <li>Secure key storage and management in embedded devices</li>
+      <li>Regular papers in ISIT format, eligible for publication in IEEE Xplore (opt-in).</li>
+      <li>Two-page non-archival extended abstracts, presented as posters.</li>
     </ul>
+    <p>Each submission receives at least two reviews from a program committee that pairs information theorists with hardware security and formal methods experts. Target: three oral presentations and 8–12 posters. Best paper and best poster awards.</p>
+    <p>Submission link: TBA.</p>
+  </div>
+</section>
 
-    <h3>Data in use</h3>
-    <ul>
-      <li>Information-theoretic metrics for side-channel and fault leakage</li>
-      <li>Masking and leakage-resilient computation</li>
-      <li>Trusted execution environments and secure-by-design architectures</li>
-      <li>Microarchitectural and covert channels</li>
-      <li>Constant-time programming and secure compilation</li>
-      <li>Formal and machine-checked verification of leakage bounds</li>
-    </ul>
+<section class="sec" id="dates" aria-labelledby="h-dates">
+  <h2 id="h-dates">Important dates</h2>
+  <p>All deadlines Anywhere on Earth.</p>
+  <dl class="dates">
+    <dt>Call for papers</dt><dd>January 2027</dd>
+    <dt>Paper submission</dt><dd>TBA (aligned with the ISIT 2027 workshop schedule)</dd>
+    <dt>Notification</dt><dd>TBA</dd>
+    <dt>Camera ready</dt><dd>TBA</dd>
+    <dt>Workshop</dt><dd>Sunday, June 27, 2027</dd>
+  </dl>
+</section>
 
-    <h3>Secure on-device AI</h3>
-    <ul>
-      <li>Extraction of neural network models through side channels</li>
-      <li>Fault attacks on AI accelerators</li>
-      <li>Private and coded computation on untrusted edge hardware</li>
-      <li>Information-theoretic privacy of on-device inference</li>
-    </ul>
+<section class="sec" id="organizers" aria-labelledby="h-organizers">
+  <h2 id="h-organizers">Organizers</h2>
+  <ul class="orgs">
+    <li><strong>Salvatore Bramante</strong> — <span class="muted">IMT School for Advanced Studies Lucca, Italy (corresponding organizer)</span></li>
+    <li><strong>Matteo Busi</strong> — <span class="muted">Ca' Foscari University of Venice, Italy</span></li>
+    <li><strong>Alessandro Cilardo</strong> — <span class="muted">University of Naples Federico II, Italy</span></li>
+    <li><strong>Riccardo Focardi</strong> — <span class="muted">Ca' Foscari University of Venice, Italy</span></li>
+    <li><strong>Flaminia Luccio</strong> — <span class="muted">Ca' Foscari University of Venice, Italy</span></li>
+    <li><strong>Daniele Passaretti</strong> — <span class="muted">Otto von Guericke University Magdeburg, Germany</span></li>
+    <li><strong>Francesco Vitale</strong> — <span class="muted">University of Naples Federico II, Italy</span></li>
+  </ul>
+  <p style="margin-top:1.5rem">Program committee: to be announced.</p>
+</section>
 
-    <h3>Submission</h3>
-    <p>Two types of submissions are solicited:</p>
-    <ul>
-      <li>
-        <strong>Regular papers</strong> in the IEEE ISIT format, up to <strong>5 pages</strong> plus one optional
-        page containing only references. Accepted regular papers may opt in for publication in <strong>IEEE Xplore</strong>.
-      </li>
-      <li>
-        <strong>Extended abstracts</strong> of up to <strong>2 pages</strong> (non-archival), presented as posters.
-        This track welcomes results that have appeared or will appear at other venues.
-      </li>
-    </ul>
-    <p>
-      Each submission will receive at least two reviews from a program committee that pairs information
-      theorists with hardware security and formal methods experts. At least one author of each accepted
-      contribution must register for the workshop and present the work in person.
-    </p>
-    <p>
-      Submissions are handled through the ISIT 2027 submission system:
-      <a href="#" class="tba-link">submission link (TBA)</a>.
-    </p>
-  </section>
+<section class="sec" id="after" aria-labelledby="h-after">
+  <h2 id="h-after">After the workshop</h2>
+  <p class="measure">The authors of selected accepted papers will be invited to submit an extended version of their papers to a special issue of IEEE JSAIT on the workshop's topics.</p>
+</section>
 
-  <section id="dates">
-    <h2>Important Dates</h2>
-    <table class="dates">
-      <tr><td>Paper submission deadline</td><td><span class="tba">TBA</span></td></tr>
-      <tr><td>Notification of acceptance</td><td><span class="tba">TBA</span></td></tr>
-      <tr><td>Camera-ready deadline</td><td><span class="tba">TBA</span></td></tr>
-      <tr class="highlight"><td>Workshop</td><td><time datetime="2027-06-27">Sun 27 June 2027</time></td></tr>
-    </table>
-    <p class="note">All deadlines are Anywhere on Earth (AoE) and aligned with the ISIT 2027 workshop schedule</p>
-  </section>
+<section class="sec" id="venue" aria-labelledby="h-venue">
+  <h2 id="h-venue">Venue &amp; registration</h2>
+  <div class="measure">
+    <p>Co-located with: IEEE International Symposium on Information Theory (ISIT 2027), Sorrento, June 27 - July 2, 2027. Link: <a href="https://2027.ieee-isit.org ">https://2027.ieee-isit.org </a></p>
+    <p>Sorrento, Italy, together with ISIT 2027. Registration goes through ISIT 2027 (details TBA). Link: <a href="https://2027.ieee-isit.org/registration">https://2027.ieee-isit.org/registration</a></p>
+  </div>
+</section>
 
-  <section id="organizers">
-    <h2>Organizers</h2>
-    <ul class="people">
-      <li><span class="name">Salvatore Bramante</span><span class="aff">IMT School for Advanced Studies Lucca, Italy</span></li>
-      <li><span class="name">Matteo Busi</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
-      <li><span class="name">Alessandro Cilardo</span><span class="aff">University of Naples Federico II, Italy</span></li>
-      <li><span class="name">Riccardo Focardi</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
-      <li><span class="name">Flaminia Luccio</span><span class="aff">Ca' Foscari University of Venice, Italy</span></li>
-      <li><span class="name">Daniele Passaretti</span><span class="aff">Otto von Guericke University Magdeburg, Germany</span></li>
-      <li><span class="name">Francesco Vitale</span><span class="aff">University of Naples Federico II, Italy</span></li>
-    </ul>
-  </section>
-
-  <section id="pc">
-    <h2>Program Committee</h2>
-    <p class="note">To be announced</p>
-    <!--
-    <ul class="people">
-      <li><span class="name">Name Surname</span><span class="aff">Affiliation, Country</span></li>
-    </ul>
-    -->
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      For any question, please contact the corresponding organizer,
-      Salvatore Bramante: <a href="mailto:salvatore.bramante@imtlucca.it">salvatore.bramante@imtlucca.it</a>.
-    </p>
-  </section>
+<section class="sec" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <p><a href="mailto:salvatore.bramante@imtlucca.it">salvatore.bramante@imtlucca.it</a></p>
+</section>
 
 </main>
 
-<footer>
-  ITHS 2027 · co-located with the
-  IEEE International Symposium on Information Theory (ISIT 2027)
-  <!-- TODO: link to the official ISIT 2027 website once known -->
+<footer class="col">ITHS 2027 · Workshop at ISIT 2027 · Sorrento, Italy</footer>
 
-</footer>
+<section class="lab" id="lab" hidden aria-labelledby="lab-h">
+  <div class="lab-head">
+    <h2 id="lab-h">Crack the PIN by its timing</h2>
+    <button type="button" class="lab-x" id="lab-close" aria-label="Close">×</button>
+  </div>
+  <p class="lab-intro">A small device holds a secret 4-digit PIN. It checks your guess one digit at a time and stops at the first wrong digit. You never see the PIN, only the power trace of each check. Blind guessing takes up to 10,000 tries. The bar counts what the traces give away, in bits of min-entropy.</p>
+  <form class="lab-form" id="lab-form" novalidate>
+    <label for="pin">PIN</label>
+    <input id="pin" name="pin" inputmode="numeric" autocomplete="off" maxlength="4" spellcheck="false" aria-describedby="lab-msg">
+    <button type="submit">Check</button>
+    <label class="ct"><input type="checkbox" id="ct"> constant-time check</label>
+    <button type="button" id="lab-new">New PIN</button>
+  </form>
+  <canvas id="lab-trace" role="img" aria-label="Power traces of your last checks; the newest is drawn dark. The readouts below give the same information as text."></canvas>
+  <dl class="lab-read">
+    <div><dt>Guesses</dt><dd id="r-n">0</dd></div>
+    <div><dt>Last trace</dt><dd id="r-last">none yet</dd></div>
+    <div><dt>PINs still possible</dt><dd id="r-left">10,000</dd></div>
+    <div><dt>Leaked</dt><dd id="r-bits">0.00 of 13.29 bits</dd></div>
+  </dl>
+  <div class="bits" aria-hidden="true"><span id="r-bar"></span></div>
+  <p class="lab-msg" id="lab-msg" aria-live="polite">Type a guess and press Check.</p>
+</section>
 
+<aside class="live col" id="live" aria-label="Live measurement strip">
+  <canvas id="live-trace" role="img" aria-label="Live trace of your pointer, scroll and key timing on this page; nothing is stored or sent."></canvas>
+  <div class="live-label">
+    <p aria-hidden="true"><b class="long">LIVE · this page is measuring you</b><b class="short">LIVE · measuring you</b></p>
+    <p class="live-sub" aria-hidden="true"><span class="k1">keys</span> (timing only) · <span class="k2">pointer</span> · <span class="k3">scroll</span><br>nothing leaves your browser</p>
+  </div>
+  <p class="sr-only">LIVE · this page is measuring you. CH1 keys (timing only) · CH2 pointer · CH3 scroll · nothing leaves your browser.</p>
+  <div class="live-ctl" id="live-ctl">
+    <button type="button" class="live-toggle" id="live-toggle">Pause</button>
+    <button type="button" id="lab-open" aria-expanded="false" aria-controls="lab">Crack PIN</button>
+  </div>
+</aside>
+<script>
+function themeVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+(function () {
+  "use strict";
+  // Theme: follows the system until the reader picks one; the pick is kept in localStorage.
+  var KEY = "iths-theme", root = document.documentElement, btn = document.getElementById("theme");
+  var sys = window.matchMedia("(prefers-color-scheme: dark)");
+  function current() { return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function changed() {
+    // The label names the theme a click gives; the square previews it (filled = dark).
+    var next = current() === "dark" ? "light" : "dark";
+    btn.textContent = next === "dark" ? "Dark" : "Light";
+    btn.setAttribute("data-next", next);
+    btn.setAttribute("aria-label", "Switch to " + next + " theme");
+    document.dispatchEvent(new Event("iths:theme"));   // canvases repaint with the new palette
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    changed();
+  });
+  sys.addEventListener("change", function () { if (!root.hasAttribute("data-theme")) changed(); });
+  changed();
+})();
+
+(function () {
+  "use strict";
+  // Live strip. CH1 keys (timing only), CH2 pointer, CH3 scroll. Nothing is stored or sent.
+  var COL = {}, BASE = "";
+  function palette() { COL = { 1: themeVar("--y"), 2: themeVar("--c"), 3: themeVar("--mg") }; BASE = themeVar("--trace"); }
+  palette();
+  var STEP = 2;                                    // CSS px per sample, one sample per frame
+  var canvas = document.getElementById("live-trace");
+  var btn = document.getElementById("live-toggle");
+  var ctl = document.getElementById("live-ctl");
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var W = 0, H = 0, right = 0, cap = 0;
+  var off = [], ch = [];                           // per sample: vertical offset in px (negative = up), channel 0-3
+  var paused = false, raf = 0;
+  var keyLvl = 0, lastKeyT = 0;
+  var ptAcc = 0, scAcc = 0, lastSY = scrollY;
+  function noise() { return (Math.random() + Math.random() - 1) * 1.2; }
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    right = W - (ctl.offsetWidth + 20);            // keep the newest sample clear of the buttons
+    cap = Math.max(0, Math.ceil(right / STEP) + 2);
+    while (off.length < cap) { off.unshift(noise()); ch.unshift(0); }
+    if (off.length > cap) { off.splice(0, off.length - cap); ch.splice(0, ch.length - cap); }
+    draw();
+  }
+
+  function step() {
+    keyLvl *= 0.35;                                // sharp, short spike
+    var k = keyLvl * H * 0.7;
+    var p = Math.min(1, ptAcc / 40) * H * 0.5;     // pointer distance this frame
+    var s = Math.min(1, scAcc / 300) * H * 0.6;    // scroll delta this frame
+    ptAcc = 0; scAcc = 0;
+    var h = Math.max(k, p, s);
+    var c = h === 0 ? 0 : h === k ? 1 : h === p ? 2 : 3;
+    off.push(noise() - h); ch.push(c);
+    if (off.length > cap) { off.shift(); ch.shift(); }
+  }
+
+  function draw() {
+    var n = off.length, base = H * 0.8, i;
+    function X(j) { return right - (n - 1 - j) * STEP; }
+    function Y(j) { return base + off[j]; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1.4; ctx.lineJoin = "round";
+    ctx.strokeStyle = BASE;
+    ctx.beginPath();
+    for (i = 0; i < n; i++) { if (i) ctx.lineTo(X(i), Y(i)); else ctx.moveTo(X(i), Y(i)); }
+    ctx.stroke();
+    for (i = 1; i < n; i++) {
+      if (!ch[i]) continue;
+      ctx.beginPath(); ctx.moveTo(X(i - 1), Y(i - 1)); ctx.lineTo(X(i), Y(i));
+      if (i + 1 < n) ctx.lineTo(X(i + 1), Y(i + 1));
+      ctx.strokeStyle = COL[ch[i]]; ctx.stroke();
+    }
+  }
+
+  function frame() { step(); draw(); raf = requestAnimationFrame(frame); }
+  function start() { if (!raf && !paused && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+  // Timing only: the key itself is never read or stored.
+  document.addEventListener("keydown", function (e) {
+    if (paused) return;
+    var gap = e.timeStamp - lastKeyT;
+    lastKeyT = e.timeStamp;
+    keyLvl = 0.6 + 0.4 * Math.min(1, gap / 400);
+  }, { passive: true });
+  document.addEventListener("pointermove", function (e) {
+    if (!paused) ptAcc += Math.hypot(e.movementX, e.movementY);
+  }, { passive: true });
+  window.addEventListener("scroll", function () {
+    if (!paused) scAcc += Math.abs(scrollY - lastSY);
+    lastSY = scrollY;
+  }, { passive: true });
+  btn.addEventListener("click", function () {
+    paused = !paused;
+    btn.textContent = paused ? "Resume" : "Pause";
+    if (paused) stop(); else start();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop(); else start();
+  });
+  window.addEventListener("resize", resize);
+  document.addEventListener("iths:theme", function () { palette(); draw(); });
+
+  if (reduce.matches) btn.hidden = true;           // reduced motion: one static frame, no pause button
+  resize();
+  start();
+})();
+
+(function () {
+  "use strict";
+  // Lab: timing attack on an early-exit PIN comparison. Runs locally; the PIN is random per visit.
+  var N = 10000, FULL = Math.log2(N), S = 240;
+  var openBtn = document.getElementById("lab-open"), lab = document.getElementById("lab");
+  var closeBtn = document.getElementById("lab-close"), form = document.getElementById("lab-form");
+  var pin = document.getElementById("pin"), ct = document.getElementById("ct"), fresh = document.getElementById("lab-new");
+  var cv = document.getElementById("lab-trace"), g = cv.getContext("2d");
+  var el = {}; ["r-n", "r-last", "r-left", "r-bits", "r-bar", "lab-msg"].forEach(function (id) { el[id] = document.getElementById(id); });
+  var secret, obs, traces, left, W = 0, H = 0;
+
+  function pad(i) { return ("000" + i).slice(-4); }
+  function prefix(a, b) { var k = 0; while (k < 4 && a[k] === b[k]) k++; return k; }
+  function newSecret() { var a = new Uint32Array(1); crypto.getRandomValues(a); return pad(a[0] % N); }
+
+  // What an attacker learns from one check: early exit reveals the length of the correct prefix,
+  // a constant-time check reveals only accepted / rejected.
+  function fits(c, o) { return o.constant ? (c === o.guess) === o.ok : prefix(c, o.guess) === o.k; }
+  function count() {
+    var n = 0, i, j, c, ok;
+    for (i = 0; i < N; i++) {
+      c = pad(i); ok = true;
+      for (j = 0; ok && j < obs.length; j++) ok = fits(c, obs[j]);
+      if (ok) n++;
+    }
+    return n;
+  }
+
+  // Power trace of one check: idle, load, one burst per digit compared, then return.
+  var BURST = [0.25, -0.55, 1, -0.85, 0.6, -0.35, 0.18, -0.08];
+  function add(y, at, shape, gain) { for (var i = 0; i < shape.length && at + i < S; i++) y[at + i] += shape[i] * gain; }
+  function synth(r) {
+    var y = [], i, s, at = 36;
+    for (i = 0; i < S; i++) y.push((Math.random() + Math.random() - 1) * 0.05);
+    add(y, 22, [0.2, -0.3, 0.45, -0.25, 0.12], 1);
+    for (s = 0; s < r.steps; s++) {
+      add(y, at + 4, BURST, 0.85 + Math.random() * 0.2);
+      at += 38 + Math.round((Math.random() - 0.5) * 4);
+    }
+    var end = at + (r.ok ? 24 : 10);
+    for (i = 22; i < end && i < S; i++) y[i] += 0.12;  // busy plateau while the check runs
+    add(y, at + 2, r.ok ? [0.5, -0.7, 0.9, -0.9, 0.8, -0.6, 0.4, -0.2] : [0.2, -0.3, 0.15], 1);
+    return { y: y, constant: r.constant };
+  }
+
+  function size() {
+    var dpr = window.devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw() {
+    var i, j, t, base = H * 0.66, amp = H * 0.42;
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = themeVar("--rule"); g.lineWidth = 1; g.beginPath();
+    for (i = 1; i < 10; i++) { g.moveTo(Math.round(W * i / 10) + 0.5, 0); g.lineTo(Math.round(W * i / 10) + 0.5, H); }
+    for (i = 1; i < 4; i++) { g.moveTo(0, Math.round(H * i / 4) + 0.5); g.lineTo(W, Math.round(H * i / 4) + 0.5); }
+    g.stroke();
+    if (!traces.length) {
+      g.fillStyle = themeVar("--ink2"); g.font = "12px ui-monospace,Menlo,monospace"; g.textAlign = "center";
+      g.fillText("waiting for the first check", W / 2, H / 2 + 4);
+      return;
+    }
+    g.lineJoin = "round";
+    var c = themeVar("--c"), mg = themeVar("--mg"), ghost = themeVar("--ghost");
+    for (j = 0; j < traces.length; j++) {
+      t = traces[j]; var last = j === traces.length - 1;
+      g.strokeStyle = last ? (t.constant ? c : mg) : ghost;
+      g.lineWidth = last ? 1.5 : 1;
+      g.beginPath();
+      for (i = 0; i < S; i++) {
+        var x = i / (S - 1) * W, yy = base - t.y[i] * amp;
+        if (i) g.lineTo(x, yy); else g.moveTo(x, yy);
+      }
+      g.stroke();
+    }
+  }
+
+  function show(r, before) {
+    var bits = FULL - Math.log2(left);
+    el["r-n"].textContent = String(obs.length);
+    el["r-last"].textContent = r ? r.steps + (r.steps === 1 ? " digit" : " digits") + " compared" + (r.ok ? ", accepted" : "") : "none yet";
+    el["r-left"].textContent = left.toLocaleString("en-US");
+    el["r-bits"].textContent = bits.toFixed(bits > 0 && bits < 0.01 ? 4 : 2) + " of 13.29 bits";
+    el["r-bar"].style.width = (bits / FULL * 100).toFixed(1) + "%";
+    var m;
+    if (!r) m = "Type a guess and press Check.";
+    else if (r.ok) m = "Unlocked: " + r.guess + " after " + obs.length + (obs.length === 1 ? " guess" : " guesses") + ". Blind guessing needs up to 10,000.";
+    else {
+      var gain = Math.log2(before) - Math.log2(left);
+      m = "Guess " + r.guess + " leaked " + gain.toFixed(gain < 0.01 ? 4 : 2) + " bits.";
+      if (r.constant) m += " Constant time: every trace looks the same, so a wrong guess rules out only itself.";
+    }
+    el["lab-msg"].textContent = m;
+    draw();
+  }
+
+  function reset() { secret = newSecret(); obs = []; traces = []; left = N; show(null); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = pin.value.trim();
+    if (!/^[0-9]{4}$/.test(v)) { el["lab-msg"].textContent = "A PIN is four digits, 0 to 9."; pin.focus(); return; }
+    var k = prefix(v, secret), constant = ct.checked;
+    var r = { guess: v, k: k, ok: k === 4, constant: constant, steps: constant ? 4 : Math.min(4, k + 1) };
+    var before = left;
+    obs.push(r); traces.push(synth(r)); if (traces.length > 6) traces.shift();
+    left = count();
+    show(r, before);
+    pin.select();
+  });
+  fresh.addEventListener("click", function () { reset(); pin.value = ""; pin.focus(); });
+
+  function setOpen(o) {
+    lab.hidden = !o; openBtn.setAttribute("aria-expanded", String(o));
+    if (o) { size(); draw(); pin.focus(); } else openBtn.focus();
+  }
+  openBtn.addEventListener("click", function () { setOpen(lab.hidden); });
+  closeBtn.addEventListener("click", function () { setOpen(false); });
+  lab.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", function () { if (!lab.hidden) { size(); draw(); } });
+  document.addEventListener("iths:theme", function () { if (!lab.hidden) draw(); });
+
+  reset();
+})();
+</script>
 </body>
 </html>
